@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة خاصة</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #2b1055, #12002f);
+      font-family: "Cairo", system-ui, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 34px 28px;
+      max-width: 440px;
+      width: 90%;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      text-align: center;
+      animation: fadeIn 0.9s ease;
+      position: relative;
+      z-index: 2;
+    }
+    h1 { font-size: 26px; margin-bottom: 18px; }
+    p { font-size: 18px; line-height: 1.95; }
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    button {
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    button:hover { transform: scale(1.08); box-shadow: 0 0 18px rgba(255,122,162,.6); }
+    .yes { background: linear-gradient(135deg, #ff7aa2, #ffb3c7); color: #000; }
+    .no { background: #3a3a3a; color: #fff; }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear forwards;
+      opacity: .8;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .shake {
+      animation: shake .4s;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="app"></div>
+
+  <script>
+    const app = document.getElementById('app');
+
+    function firstScreen() {
+      app.innerHTML = `
+        <h1>هل انتِ جناتي؟</h1>
+        <div class="buttons">
+          <button class="yes" onclick="isJanat(true)">نعم</button>
+          <button class="no" onclick="isJanat(false)">لا</button>
+        </div>
+      `;
+    }
+
+    function isJanat(answer) {
+      if (!answer) {
+        app.innerHTML = `
+          <h1>تنبيه</h1>
+          <p>الرسالة فقط للأميرة جنات 👑</p>
+        `;
+      } else {
+        askLove();
+      }
+    }
+
+    function askLove() {
+      app.innerHTML = `
+        <h1>تحبين أمير؟</h1>
+        <div class="buttons">
+          <button class="yes" onclick="loveAnswer(true)">نعم</button>
+          <button class="no" onclick="loveAnswer(false)">لا</button>
+        </div>
+      `;
+    }
+
+    function loveAnswer(answer) {
+      if (!answer) {
+        app.classList.add('shake');
+        setTimeout(() => app.classList.remove('shake'), 400);
+        askLove();
+      } else {
+        showMessage();
+      }
+    }
+
+    function showMessage() {
+      app.innerHTML = `
+        <h1>عيد حب سعيد ❤️</h1>
+        <p>
+          ببداية هالحب أحب أگلك شي من قلبي…<br><br>
+          الحب هو وجودچ، عيونچ ولمعتچ، جمالچ وشكلچ، تفاصيلچ كلها.<br>
+          الحب كلشي بيچ، وإني أحبچ لأنچ إنتِ.<br><br>
+          أحب ضحكتچ، أحب صوتچ، أحب حضورچ حتى وانتِ بعيدة.<br>
+          وياچ أحس الدنيا أهدى، وقلبي بمكانه الصح.<br><br>
+          جنات، إنتِ مو مجرد حب… إنتِ نعمة بحياتي كلها 🤍
+        </p>
+      `;
+      startHearts();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }, 300);
+    }
+
+    firstScreen();
+  </script>
+</body>
+</html>
